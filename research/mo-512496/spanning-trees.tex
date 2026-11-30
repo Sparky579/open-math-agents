@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,margin=0.92in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Spanning trees of ordered two-token Schreier graphs},pdfauthor={Sparky579 with Codex (gpt-6.2-astra)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\tw}{\mathcal L}
+\newcommand{\ta}{\tau}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Spanning trees of ordered two-token\\[3pt] Schreier graphs}\\[7pt]
+{\small A solution to the three named families in MathOverflow question 512496}\\[2pt]
+{\small Sparky579, with Codex (gpt-6.2-astra) \quad $\cdot$ \quad 30 November 2026}
+\end{center}
+
+Write $\tau(G)$ for the number of spanning trees of $G$. Each Coxeter generator acts simultaneously on two distinguished symbols. Its two-element orbits give undirected edges, and its fixed points may be discarded. The ordered symbols record the images of the last two symbols of a permutation. Their pointwise stabilizer is the subgroup in the denominator of each quotient below.
+
+\section*{1. A product for \texorpdfstring{$S_n/S_{n-2}$}{the symmetric group quotient}}
+Let $G_n$ have vertices $(i,j)$ with $1\le i,j\le n$, $i\ne j$. A move applies one adjacent transposition $(k\,\,k+1)$ to both entries. For $m\ge1$, define the quarter Aztec diamond count
+\[
+ Q_m=\prod_{1\le r<s<m}
+ \left(4-2\cos\frac{\pi r}{m}-2\cos\frac{\pi s}{m}\right),
+ \qquad Q_1=Q_2=1.
+\]
+Then for every $n\ge2$,
+\begin{equation}
+ \boxed{\displaystyle\tau(G_n)=\frac{n}{2}\,Q_{n-1}Q_n.} \tag{1}
+\end{equation}
+For $n=2,3,4,5,6$, the counts are $1$, $6$, $448$, $369\,600$, and $3\,261\,772\,800$.
+
+\textbf{Separating the two orders.}
+The coordinate swap commutes with the graph Laplacian. Functions on ordered pairs thus split into symmetric and antisymmetric functions. The symmetric block is the Laplacian of the graph $T_n$ on unordered pairs, via pullback. In particular, a generator interchanging the two occupied symbols contributes zero on this block.
+
+On the antisymmetric block write $f\wedge g$ for the function $f(i)g(j)-g(i)f(j)$. For a single transposition matrix $P$, the map $I-P$ has rank one. Thus $(I-P)f\wedge(I-P)g=0$. Expanding gives
+\[
+ f\wedge g-Pf\wedge Pg=((I-P)f)\wedge g+f\wedge((I-P)g).
+\]
+The sum of $I-P$ over adjacent transpositions is the ordinary path Laplacian $L$. If $Lf_r=\lambda_r f_r$ in an orthonormal eigenbasis, the $\binom n2$ functions $f_r\wedge f_s$ with $r<s$ form a basis of the antisymmetric block and have eigenvalues $\lambda_r+\lambda_s$. The path eigenvalues are $\lambda_r=2-2\cos(\pi r/n)$ for $0\le r<n$.
+
+Both graphs are connected since adjacent transpositions generate $S_n$. The matrix-tree theorem gives the product of a connected graph's nonzero Laplacian eigenvalues as its vertex count times its tree count. Since $|G_n|=2|T_n|$ and $\prod_{s=1}^{n-1}\lambda_s=n$ (the path has one spanning tree),
+\[
+ \tau(G_n)=\frac{\tau(T_n)}2\prod_{0\le r<s<n}(\lambda_r+\lambda_s)
+          =\frac n2\,\tau(T_n)\,Q_n.
+\]
+\newpage
+\textbf{Evaluating the unordered block.}
+For completeness, $\tau(T_n)=Q_{n-1}$ follows directly from planar duality. Draw each unordered pair as a lattice point $(i,j)$ with $1\le i<j\le n$. Its edges are exactly the horizontal and vertical unit steps within this region. The bounded faces are the unit squares with lower left corner $(i,j)$ satisfying $1\le i$, $i+2\le j\le n-1$. Relabel those faces $(a,b)=(i,j-1)$, so $1\le a<b\le n-2$.
+
+The complementary dual edges of a planar spanning tree give a spanning tree of the dual. Deleting the outer face in the dual Laplacian leaves a matrix with diagonal entries $4$ and off-diagonal entries $-1$ precisely for unit neighbors among the faces. Let $D$ be the $(n-2)$-by-$(n-2)$ tridiagonal matrix with diagonal $2$ and first off-diagonals $-1$. The reduced dual matrix is the operator
+\[
+ x\wedge y\longmapsto Dx\wedge y+x\wedge Dy
+\]
+in the basis $e_a\wedge e_b$, $a<b$. Indeed a step onto the diagonal gives zero, and every permitted step keeps its order. The sine eigenvectors of $D$ have eigenvalues $2-2\cos(\pi r/(n-1))$, $1\le r\le n-2$. The product of all distinct-index pair sums is exactly $Q_{n-1}$. Taking the dual cofactor proves the assertion and completes (1). The face set is empty for $n=2,3$, giving determinant one by convention.
+
+\section*{2. Exact determinants for the signed quotients}
+Use $\Omega=\{\pm1,\ldots,\pm n\}$, $m=2n$, and the set $Y=\{(a,b)\in\Omega^2: |a|\ne |b|\}$ of size $N=m(m-2)$. In both families take the involutions
+\[
+ (i\,\,i+1)(-i\,\,{-}(i+1)),\qquad 1\le i<n.
+\]
+In type $B$ add $(1\,\,{-}1)$. In type $D$ add $(1\,\,{-}2)(-1\,\,2)$. These yield the coset graphs $B_n/B_{n-2}$ for $n\ge2$ and $D_n/D_{n-2}$ for $n\ge4$. In type $D$, fixing two specified positive symbols leaves the even signed permutations of the other $n-2$ indices. A spare index also allows adjustment of the sign parity when mapping a given pair to any other pair in $Y$.
+
+For each generator $s$ let $P_s$ be its permutation matrix on $\Omega$. Define
+\[
+ L=\sum_s(I-P_s),\quad K=L\otimes I+I\otimes L,\quad
+ H=K+\one\one\trp/m^2 ,
+\]
+where $\one$ in $H$ is the vector of $m^2$ ones. For each disjoint transposition $(x\,y)$ in $s$ take the incidence vector $e_x-e_y$. Form $U$ from the columns $u\otimes v$ for \emph{all ordered pairs} of these vectors from the same $s$, including $u=v$, for all $s$. Put
+\[
+ d_{ab}=[a=b],\quad h_{ab}=[a=-b],\quad R=[U\ \ d\ \ h],
+ \quad J=\operatorname{diag}(-I_{\#\mathrm{cols}(U)},1,1).
+\]
+Let $0=\mu_0<\mu_1\le\cdots\le\mu_{m-1}$ be the eigenvalues of $L$, and $\tau_1$ the single-symbol graph's tree count. Set $\Delta=\prod_{(i,j)\ne(0,0)}(\mu_i+\mu_j)$ over ordered indices $0\le i,j<m$. Then
+\begin{equation}
+ \boxed{\displaystyle\tau(Y)=
+ \frac{\Delta}{(m\tau_1)^2N^2}
+ \det\!\left(I+J R\trp H^{-1}R\right).} \tag{2}
+\end{equation}
+\newpage
+\textbf{Proof of (2).}
+On the full square $\Omega^2$ the simultaneous-action Laplacian is
+\[
+ \tw=\sum_s(I-P_s\otimes P_s)=K-UU\trp .
+\]
+Indeed $I-P_s=\sum_u uu\trp$ over the disjoint swaps in $s$. Expanding
+$(I-P_s)\otimes(I-P_s)$ and summing gives $UU\trp$. The three orbits in the square are the diagonal, the opposite pairs, and $Y$. The first two are copies of the connected single-symbol graph. Therefore the product of all nonzero eigenvalues of $\tw$ is $(m\tau_1)^2 N\tau(Y)$.
+
+Now $H+RJR\trp=\tw+\one\one\trp/m^2+dd\trp+hh\trp$. The last three summands act only on the kernel of $\tw$. In the orthonormal basis of normalized orbit indicators, their sum is
+\[
+ vv\trp+\operatorname{diag}(m,m,0),\qquad
+ v=(\sqrt m,\sqrt m,\sqrt N)\trp/m .
+\]
+Its determinant is $m^2v_3^2=N$. It follows that $\det(H+RJR\trp)=(m\tau_1)^2N^2\tau(Y)$. The matrix determinant lemma gives
+$\det(H+RJR\trp)=\det H\det(I+J R\trp H^{-1}R)$.
+Adding the global constant projector to $K$ changes its one zero eigenvalue to $1$, hence $\det H=\Delta$. This proves (2).
+
+\textbf{Evaluating the formula.}
+The determinant in (2) has order $4n-1$ for $B$ and $4n+2$ for $D$. All its entries can be obtained from the single-symbol graph. For orthonormal eigenvectors $z_i$ of $L$, let $z_{ij}=z_i\otimes z_j$. Then
+\[
+ R\trp H^{-1}R= R\trp\one\one\trp R/m^2+
+   \sum_{(i,j)\ne(0,0)}
+   \frac{(R\trp z_{ij})(R\trp z_{ij})\trp}{\mu_i+\mu_j}.
+\]
+The single-symbol graph is a path in type $B$ ($\tau_1=1$). In type $D$ the four central vertices $\{\pm1,\pm2\}$ form a square with a path attached at each of $2$ and $-2$ ($\tau_1=4$). At $n=4$, (2) gives $2\,522\,453\,296\,283\,648$ for $B_4/B_2$ and $1\,984\,290\,996\,879\,360\,000$ for $D_4/D_2$.
+
+\textbf{Checks and sources.}
+The accompanying \texttt{verify.py} compares (1) and (2) with direct Kirchhoff cofactors using exact integer and rational arithmetic. It covers $2\le n\le12$ for (1), $2\le n\le7$ for $B$, and $4\le n\le7$ for $D$. The companion \texttt{Alternating.lean} formalizes the alternating Laplacian identity and its eigenfunction consequence in Lean 4.33.1. The tree counts themselves are proved on these pages.
+\begin{itemize}\setlength\itemsep{1pt}
+\item A. Chervov, \href{https://mathoverflow.net/questions/512496}{\emph{Spanning trees on twins of Aztec diamond graphs?}} (2026). See also Chervov et al., \href{https://arxiv.org/abs/2603.22195}{\emph{CayleyPy-4}}, p.~54, on the unordered-pair graph and the order convention.
+\item R. Kenyon, J. Propp and D. Wilson, \href{https://doi.org/10.37236/1503}{\emph{Trees and matchings}} (2000). The known quarter Aztec diamond counts $Q_m$ are also tabulated in \href{https://oeis.org/A007726}{OEIS A007726}.
+\item G. Alon and G. Kozma, \href{https://arxiv.org/abs/1003.1710}{\emph{Ordering the representations of $S_n$ using the interchange process}}, appendix on hook representations, for the spectral background.
+\end{itemize}
+\end{document}
